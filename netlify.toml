@@ -1,6 +1,7 @@
 "$schema" = "https://open-api.netlify.com/netlify.schema.json"
 
 [build]
+  base = "daily-queen-web"
   publish = "public"
 
 [functions]
