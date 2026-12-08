@@ -1,0 +1,128 @@
+/* ==========================================================================
+   DAILY QUEEN & Feel Planner — Complete Website Stylesheet
+   ========================================================================== */
+
+:root {
+  --bg-cream: #FAF8F5;
+  --bg-surface: #FFFFFF;
+  --bg-soft: #F4EFE8;
+  --border-warm: #EAE3D9;
+  --border-strong: #DFD5C8;
+  --text-main: #2E2B29;
+  --text-muted: #6E665F;
+  --accent-purple: #7D5BA6;
+  --accent-purple-dark: #63438C;
+  --accent-peach: #C97649;
+  --accent-green: #1E6B46;
+  --line-green: #06C755;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'IBM Plex Sans Thai', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  background-color: var(--bg-cream);
+  color: var(--text-main);
+  padding-bottom: 92px;
+}
+
+@media (min-width: 768px) {
+  body {
+    padding-bottom: 32px;
+  }
+}
+
+.soft-shadow {
+  box-shadow: 0 8px 28px -8px rgba(66, 56, 46, 0.08);
+}
+
+.card-hover {
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.card-hover:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 32px -10px rgba(66, 56, 46, 0.13);
+}
+
+/* Custom thin scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D8CFC4;
+  border-radius: 999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #B8ACA0;
+}
+
+/* Freehand sketch canvas */
+#sketch-canvas {
+  touch-action: none;
+  cursor: crosshair;
+  background-color: #FFFDF9;
+}
+
+/* Smooth fade-in for views and modals */
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-in {
+  animation: fadeInUp 0.22s ease-out;
+}
+
+/* Active pen color ring */
+.pen-swatch {
+  transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+.pen-swatch.active-pen {
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px #FFFFFF, 0 0 0 4px #7D5BA6;
+}
+
+/* Mobile bottom navigation */
+.mobile-bottom-nav {
+  box-shadow: 0 -6px 24px -6px rgba(46, 43, 41, 0.1);
+}
+
+/* Print / PDF export styles for Feel Planner */
+@media print {
+  body {
+    background-color: #FFFFFF !important;
+    padding-bottom: 0 !important;
+  }
+  .no-print {
+    display: none !important;
+  }
+  #view-planner {
+    display: block !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    max-width: 100% !important;
+  }
+  #pdf-export-sheet {
+    box-shadow: none !important;
+    border: 1px solid #E5DFD5 !important;
+    margin: 0 auto !important;
+    max-width: 100% !important;
+    break-inside: avoid;
+  }
+  #pdf-print-tags {
+    display: flex !important;
+  }
+}

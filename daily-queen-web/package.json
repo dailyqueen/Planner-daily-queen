@@ -1,0 +1,9 @@
+{
+  "name": "daily-queen-web",
+  "version": "2.0.0",
+  "private": true,
+  "description": "DAILY QUEEN & Feel Planner — Complete Website with Netlify Functions & Blobs Auto-Sync",
+  "dependencies": {
+    "@netlify/blobs": "^8.1.0"
+  }
+}

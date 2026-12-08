@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>DAILY QUEEN &amp; Feel Planner — พื้นที่เล่าเรื่อง บทเพลง อีบุ๊ก และสมุดแพลนเนอร์ใจฟู</title>
+  <meta name="description" content="DAILY QUEEN & Feel Planner — เว็บไซต์รวมบทเพลง อีบุ๊ก หนังสั้น นิทาน การ์ตูน อนิเมะ AI Prompt และแอปสมุดแพลนเนอร์ใจฟูเชื่อมโยง 7 หมวดอารมณ์" />
+  <meta property="og:title" content="DAILY QUEEN &amp; Feel Planner" />
+  <meta property="og:description" content="พื้นที่เล่าเรื่อง ตัวตน บทเพลง อีบุ๊ก หนังสั้น/นิทาน/การ์ตูน/อนิเมะ AI Prompt และสมุดแพลนเนอร์ใจฟู" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%238E6BBF'/%3E%3Cstop offset='50%25' stop-color='%23C58FB3'/%3E%3Cstop offset='100%25' stop-color='%23F2A679'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Ctext x='50%25' y='56%25' dominant-baseline='middle' text-anchor='middle' font-family='sans-serif' font-size='24' font-weight='bold' fill='white'%3EDQ%3C/text%3E%3C/svg%3E" />
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Thai:wght@300;400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body class="min-h-screen antialiased selection:bg-[#EBD8FF] selection:text-[#2E2B29] flex flex-col">
+
+  <!-- ========================================================= -->
+  <!-- แถบนำทางหลัก (Public Header)                               -->
+  <!-- ========================================================= -->
+  <header class="no-print sticky top-0 z-30 bg-[#FAF8F5]/95 backdrop-blur border-b border-[#EAE3D9]">
+    <div class="max-w-6xl mx-auto px-4 py-3 flex items-center justify-between gap-3">
+      <!-- Brand -->
+      <button type="button" onclick="DQApp.switchMainView('home')" class="flex items-center gap-3 text-left group">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-[#8E6BBF] via-[#C58FB3] to-[#F2A679] flex items-center justify-center text-white font-bold text-sm shadow-xs group-hover:scale-105 transition">
+          DQ
+        </div>
+        <div>
+          <h1 id="header-brand-title" class="text-sm sm:text-base font-bold tracking-tight text-[#2E2B29] leading-tight">
+            DAILY QUEEN &amp; Feel Planner
+          </h1>
+          <p class="text-[11px] text-[#6E665F] hidden sm:block">
+            พื้นที่เล่าเรื่อง บทเพลง อีบุ๊ก อนิเมะ AI Prompt &amp; สมุดดูแลใจ
+          </p>
+        </div>
+      </button>
+
+      <!-- Desktop Navigation -->
+      <nav aria-label="เมนูหลัก" class="hidden md:flex items-center gap-1.5 bg-[#EFEAE2] p-1 rounded-2xl">
+        <button type="button" id="nav-btn-home" onclick="DQApp.switchMainView('home')"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-bold bg-[#2E2B29] text-white shadow-xs transition">
+          หน้าแรก DAILY QUEEN
+        </button>
+        <button type="button" id="nav-btn-planner" onclick="DQApp.switchMainView('planner')"
+          class="px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold text-[#5C554F] hover:bg-[#EFE9E0] transition">
+          แอป Feel Planner
+        </button>
+      </nav>
+
+      <!-- Sync Status & Admin Portal Access Button -->
+      <div class="flex items-center gap-2 shrink-0">
+        <span id="cloud-sync-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1 rounded-full bg-[#F1ECE4] text-[#6E665F]">
+          <span class="w-1.5 h-1.5 rounded-full bg-[#A89E94] inline-block"></span>
+          <span>กำลังตรวจสอบ...</span>
+        </span>
+        <button type="button" id="nav-btn-admin" onclick="DQApp.switchMainView('admin')"
+          class="px-3 py-2 rounded-xl text-xs font-semibold bg-white border border-[#E2D9CE] text-[#5C554F] hover:bg-[#F3EFE8] transition flex items-center gap-1.5 shrink-0">
+          <span>🔐 แอดมิน</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Toast Notification -->
+  <div id="toast-banner" class="no-print fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-50 hidden max-w-md w-[92%] px-4 py-3 rounded-2xl bg-[#2E2B29] text-white text-xs sm:text-sm font-medium shadow-xl text-center">
+    <span id="toast-message"></span>
+  </div>
+
+  <!-- ========================================================= -->
+  <!-- ส่วนที่ 1: หน้าแรกเว็บไซต์ DAILY QUEEN (#home)              -->
+  <!-- ========================================================= -->
+  <main class="flex-1">
+    <section id="view-home" class="max-w-6xl mx-auto px-4 pt-6 pb-10 space-y-8 animate-fade-in">
+
+      <!-- Hero Section -->
+      <div class="bg-white rounded-3xl p-6 sm:p-8 border border-[#EAE3D9] soft-shadow flex flex-col lg:flex-row lg:items-center lg:justify-between gap-6 relative overflow-hidden">
+        <div class="space-y-3.5 max-w-2xl relative z-10">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-1 rounded-full bg-[#FFF0E6] text-[#B55D2B]">
+            DAILY QUEEN • STORYTELLING &amp; CREATIVE HUB
+          </span>
+          <h2 id="web-hero-tagline" class="text-xl sm:text-3xl font-bold text-[#2E2B29] leading-snug">
+            พื้นที่เล่าเรื่อง ตัวตน บทเพลง อีบุ๊ก หนังสั้น/นิทาน/การ์ตูน/อนิเมะ และ AI Prompt
+          </h2>
+          <p id="web-hero-desc" class="text-xs sm:text-sm text-[#6E665F] leading-relaxed">
+            ทุกชิ้นงานบนเว็บไซต์ DAILY QUEEN เชื่อมตรงกับ 7 หมวดหมู่อารมณ์ของ Feel Planner เพื่อให้คุณเลือกฟัง อ่าน หรือชมผลงานที่ตรงกับความรู้สึกในแต่ละวันได้ง่าย ๆ
+          </p>
+
+          <!-- Social Links -->
+          <div id="web-social-links" class="flex flex-wrap gap-2 pt-1"></div>
+        </div>
+
+        <div class="flex flex-col sm:flex-row lg:flex-col gap-2.5 shrink-0 relative z-10">
+          <button type="button" onclick="DQApp.switchMainView('planner')"
+            class="px-5 py-3 rounded-2xl bg-[#7D5BA6] hover:bg-[#63438C] text-white text-xs sm:text-sm font-bold text-center transition shadow-xs">
+            ✨ เปิดแอป Feel Planner →
+          </button>
+          <a href="#web-songs-section"
+            class="px-5 py-2.5 rounded-2xl bg-[#FAF8F5] hover:bg-[#F2ECE3] border border-[#E2D9CE] text-[#2E2B29] text-xs font-semibold text-center transition">
+            สำรวจผลงานทั้งหมด ↓
+          </a>
+        </div>
+      </div>
+
+      <!-- แถบค้นหา + กรองทั้งเว็บตาม 7 หมวดอารมณ์ -->
+      <div class="bg-[#F4EFE8]/80 rounded-3xl p-4 sm:p-5 border border-[#EAE3D9] space-y-3">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div>
+            <h3 class="text-sm font-bold text-[#2E2B29]">ค้นหาหรือเลือกดูผลงานตามความรู้สึกวันนี้</h3>
+            <p class="text-[11px] text-[#6E665F]">กรองพร้อมกันทั้งบทเพลง อีบุ๊ก หนังสั้น/นิทาน และ AI Prompt</p>
+          </div>
+          <div class="relative w-full sm:w-72">
+            <input type="search" id="web-search-input" oninput="DQApp.handleWebSearch(this.value)"
+              placeholder="🔍 ค้นหาชื่อเพลง อีบุ๊ก นิทาน หรือ Prompt..."
+              class="w-full rounded-2xl border border-[#DFD5C8] bg-white px-4 py-2 text-xs focus:outline-none focus:border-[#7D5BA6]" />
+          </div>
+        </div>
+        <div id="web-global-mood-bar" class="flex flex-wrap gap-1.5"></div>
+      </div>
+
+      <!-- โซนเพลงตาม 7 หมวดอารมณ์ -->
+      <div id="web-songs-section" class="bg-white rounded-3xl p-5 sm:p-6 border border-[#EAE3D9] soft-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold text-[#7D5BA6] uppercase tracking-wider">MUSIC BY 7 MOODS</span>
+            <h3 class="text-lg font-bold text-[#2E2B29]">🎵 บทเพลงตามความรู้สึก</h3>
+          </div>
+          <span class="text-xs text-[#6E665F]">เลือกฟังได้ทั้ง Spotify, YT Music และ YouTube</span>
+        </div>
+        <div id="web-song-mood-filters" class="flex flex-wrap gap-1.5"></div>
+        <div id="web-songs-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- โซนอีบุ๊ก -->
+      <div id="web-ebooks-section" class="bg-white rounded-3xl p-5 sm:p-6 border border-[#EAE3D9] soft-shadow space-y-4">
+        <div>
+          <span class="text-[11px] font-bold text-[#B55D2B] uppercase tracking-wider">E-BOOKS &amp; PREVIEWS</span>
+          <h3 class="text-lg font-bold text-[#2E2B29]">📖 โซนอีบุ๊ก (อ่านตัวอย่างข้อความ + รูปภาพ &amp; ไป meb)</h3>
+        </div>
+        <div id="web-ebooks-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- โซนหนังสั้น • นิทาน • การ์ตูน • อนิเมะ -->
+      <div id="web-stories-section" class="bg-white rounded-3xl p-5 sm:p-6 border border-[#EAE3D9] soft-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-[11px] font-bold text-[#1E6B46] uppercase tracking-wider">SHORT FILMS • TALES • CARTOONS • ANIME</span>
+            <h3 class="text-lg font-bold text-[#2E2B29]">🎬 หนังสั้น • นิทาน • การ์ตูน • อนิเมะ</h3>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="web-story-format-filters"></div>
+        </div>
+        <div id="web-stories-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+      <!-- โซน AI Prompt -->
+      <div id="web-prompts-section" class="bg-white rounded-3xl p-5 sm:p-6 border border-[#EAE3D9] soft-shadow space-y-4">
+        <div>
+          <span class="text-[11px] font-bold text-[#6A43A8] uppercase tracking-wider">AI PROMPT COLLECTION</span>
+          <h3 class="text-lg font-bold text-[#2E2B29]">✨ หมวด AI Prompt</h3>
+          <p class="text-xs text-[#6E665F]">ดูรายละเอียดและรูปภาพผลงานตัวอย่างได้ทั้งข้อความและรูปภาพ พร้อมคัดลอกพร้อมท์ได้ทันที</p>
+        </div>
+        <div id="web-prompts-list" class="grid grid-cols-1 md:grid-cols-2 gap-4"></div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ส่วนที่ 2: แอปพลิเคชัน FEEL PLANNER (#planner)              -->
+    <!-- ========================================================= -->
+    <section id="view-planner" class="hidden max-w-6xl mx-auto px-4 pt-6 pb-10 space-y-6 animate-fade-in">
+
+      <!-- แถบทักทาย -->
+      <div class="no-print bg-white rounded-3xl p-4 sm:p-5 border border-[#EAE3D9] soft-shadow flex flex-col md:flex-row md:items-center md:justify-between gap-4">
+        <div class="space-y-1">
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-2.5 py-0.5 rounded-full bg-[#F3ECFF] text-[#6A43A8]">
+            FEEL PLANNER • DAILY COMPANION
+          </span>
+          <h2 class="text-lg sm:text-xl font-bold text-[#2E2B29]">
+            สมุดแพลนเนอร์ใจฟู ปฏิทินรายเดือน และการ์ดฮีลใจ
+          </h2>
+          <p class="text-xs sm:text-sm text-[#6E665F]">
+            พื้นที่บันทึกความรู้สึก วาดลายมือ รับการ์ดฮีลใจ และสรุปอารมณ์ประจำเดือน
+          </p>
+        </div>
+        <div class="flex flex-wrap items-center gap-2 shrink-0">
+          <button type="button" onclick="DQApp.playGentleChime()"
+            class="px-3.5 py-2 rounded-2xl bg-[#FAF8F5] hover:bg-[#F2ECE3] border border-[#E2D9CE] text-xs font-semibold text-[#2E2B29] transition">
+            🔔 เสียงพักใจ "ติ๊งติ๊ง"
+          </button>
+        </div>
+      </div>
+
+      <!-- ปฏิทินรายเดือน + แผงสรุปรายเดือน -->
+      <div class="no-print grid grid-cols-1 lg:grid-cols-12 gap-5">
+        <div class="lg:col-span-7 bg-white rounded-3xl p-4 sm:p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <span class="text-[11px] font-bold text-[#7D5BA6] uppercase tracking-wider">MONTHLY CALENDAR</span>
+              <h3 id="calendar-month-title" class="text-base sm:text-lg font-bold text-[#2E2B29]"></h3>
+            </div>
+            <div class="flex items-center gap-1.5">
+              <button type="button" onclick="DQApp.changeCalendarMonth(-1)"
+                class="px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE9E0] border border-[#E2D9CE] text-xs font-bold text-[#2E2B29]">
+                ← เดือนก่อน
+              </button>
+              <button type="button" onclick="DQApp.jumpToToday()"
+                class="px-3 py-1.5 rounded-xl bg-[#F3ECFF] hover:bg-[#E7D9FF] text-xs font-bold text-[#5E389B]">
+                วันนี้
+              </button>
+              <button type="button" onclick="DQApp.changeCalendarMonth(1)"
+                class="px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE9E0] border border-[#E2D9CE] text-xs font-bold text-[#2E2B29]">
+                เดือนถัดไป →
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-7 gap-1 text-center text-[11px] font-bold text-[#8A8178] pb-1 border-b border-[#F2ECE3]">
+            <div>อา</div><div>จ</div><div>อ</div><div>พ</div><div>พฤ</div><div>ศ</div><div>ส</div>
+          </div>
+
+          <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5"></div>
+
+          <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-[#F2ECE3] text-[11px] text-[#6E665F]">
+            <div class="flex items-center gap-3">
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#7D5BA6] inline-block"></span> วันที่เลือก</span>
+              <span class="inline-flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-full bg-[#E89B6C] inline-block"></span> มีบันทึกแล้ว</span>
+            </div>
+            <span>ข้อมูลบันทึกเก็บไว้ในเครื่องของคุณอัตโนมัติ</span>
+          </div>
+        </div>
+
+        <div class="lg:col-span-5 bg-white rounded-3xl p-4 sm:p-5 border border-[#EAE3D9] soft-shadow flex flex-col justify-between space-y-4">
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-[#C97649] uppercase tracking-wider">MONTHLY SUMMARY</span>
+                <h3 class="text-base sm:text-lg font-bold text-[#2E2B29]">สรุปใจประจำเดือน</h3>
+              </div>
+              <button type="button" onclick="DQApp.openMonthlySummaryModal()"
+                class="px-3 py-1.5 rounded-xl bg-[#FFF2EA] hover:bg-[#FFE5D6] text-[#A85326] text-xs font-bold transition">
+                ดูสรุปฉบับเต็ม
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-2.5">
+              <div class="p-3 rounded-2xl bg-[#FAF8F5] border border-[#EFE9E0]">
+                <div class="text-[11px] text-[#7A726A]">วันที่บันทึกในเดือนนี้</div>
+                <div id="summary-recorded-days" class="text-xl font-bold text-[#2E2B29] mt-0.5">0 วัน</div>
+              </div>
+              <div class="p-3 rounded-2xl bg-[#FAF8F5] border border-[#EFE9E0]">
+                <div class="text-[11px] text-[#7A726A]">อารมณ์ที่พบบ่อย</div>
+                <div id="summary-top-mood" class="text-sm font-bold text-[#6A43A8] mt-1 truncate">-</div>
+              </div>
+            </div>
+
+            <div class="space-y-2">
+              <div class="text-xs font-semibold text-[#5C554F]">สัดส่วน 7 หมวดอารมณ์ในเดือนนี้</div>
+              <div id="summary-mood-breakdown" class="space-y-1.5 max-h-40 overflow-y-auto pr-1"></div>
+            </div>
+          </div>
+
+          <div class="p-3.5 rounded-2xl bg-[#F8F4FF] border border-[#E5D8FF]">
+            <div class="text-[11px] font-bold text-[#6A43A8] mb-1">✨ ไฮไลต์ประจำเดือน</div>
+            <p id="summary-month-highlight" class="text-xs text-[#3E354D] leading-relaxed"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- สมุดแพลนเนอร์รายวัน + การ์ดฮีลใจ + ดูดวง + เช็กใจ -->
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+        <div class="lg:col-span-7 space-y-5">
+          <div id="pdf-export-sheet" class="bg-white rounded-3xl p-4 sm:p-6 border border-[#EAE3D9] soft-shadow space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#F2ECE3]">
+              <div>
+                <span class="text-[11px] font-bold text-[#7D5BA6] uppercase tracking-wider">DAILY JOURNAL &amp; SKETCH</span>
+                <h3 id="planner-active-date-label" class="text-base sm:text-lg font-bold text-[#2E2B29]"></h3>
+              </div>
+              <span id="planner-active-mood-badge" class="text-xs font-bold px-3 py-1 rounded-full bg-[#F3ECFF] text-[#6A43A8]"></span>
+            </div>
+
+            <div id="pdf-print-tags" class="hidden flex-wrap gap-1.5"></div>
+
+            <div class="no-print space-y-1.5">
+              <label class="block text-xs font-semibold text-[#5C554F]">เลือกอารมณ์ของวันนี้ (7 หมวดอารมณ์)</label>
+              <div id="planner-mood-selector" class="flex flex-wrap gap-1.5"></div>
+            </div>
+
+            <div class="no-print space-y-1">
+              <label for="planner-tags-input" class="block text-xs font-semibold text-[#5C554F]">แท็กเรื่องราว (คั่นด้วยเครื่องหมายจุลภาค ,)</label>
+              <input type="text" id="planner-tags-input" placeholder="เช่น งานสร้างสรรค์, พักใจ, ครอบครัว"
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs sm:text-sm focus:outline-none focus:border-[#7D5BA6]" />
+            </div>
+
+            <div class="space-y-1">
+              <label for="planner-note-textarea" class="block text-xs font-semibold text-[#5C554F]">บันทึกรายวัน / ความในใจ</label>
+              <textarea id="planner-note-textarea" rows="4" placeholder="วันนี้เกิดอะไรขึ้นบ้าง เล่าให้สมุดเล่มนี้ฟังได้เลย..."
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2.5 text-xs sm:text-sm leading-relaxed focus:outline-none focus:border-[#7D5BA6]"></textarea>
+            </div>
+
+            <!-- แคนวาสวาดลายมือ (เพิ่มขนาดเส้น + ยางลบ + ย้อนกลับ) -->
+            <div class="space-y-2">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label class="text-xs font-semibold text-[#5C554F]">วาดลายมือ / สเกตช์อิสระ</label>
+                <div class="no-print flex flex-wrap items-center gap-1.5">
+                  <button type="button" onclick="DQApp.setPenColor('#2E2B29', this)" class="pen-swatch active-pen w-5 h-5 rounded-full bg-[#2E2B29]" title="หมึกดำ"></button>
+                  <button type="button" onclick="DQApp.setPenColor('#7D5BA6', this)" class="pen-swatch w-5 h-5 rounded-full bg-[#7D5BA6]" title="หมึกม่วงละมุน"></button>
+                  <button type="button" onclick="DQApp.setPenColor('#C97649', this)" class="pen-swatch w-5 h-5 rounded-full bg-[#C97649]" title="หมึกส้มอบอุ่น"></button>
+                  <button type="button" onclick="DQApp.setPenColor('#1E6B46', this)" class="pen-swatch w-5 h-5 rounded-full bg-[#1E6B46]" title="หมึกเขียวใบไม้"></button>
+                  <select onchange="DQApp.setPenWidth(this.value)" title="ขนาดเส้นปากกา"
+                    class="ml-1 rounded-xl border border-[#E2D9CE] bg-[#FAF8F5] px-2 py-1 text-[11px] font-semibold text-[#5C554F]">
+                    <option value="2">เส้นเล็ก</option>
+                    <option value="3" selected>เส้นกลาง</option>
+                    <option value="6">เส้นหนา</option>
+                  </select>
+                  <button type="button" id="sketch-eraser-btn" onclick="DQApp.toggleEraser()"
+                    class="px-2.5 py-1 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE9E0] border border-[#E2D9CE] text-[11px] font-semibold text-[#5C554F]">
+                    ยางลบ
+                  </button>
+                  <button type="button" onclick="DQApp.undoSketch()"
+                    class="px-2.5 py-1 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE9E0] border border-[#E2D9CE] text-[11px] font-semibold text-[#5C554F]">
+                    ย้อนกลับ
+                  </button>
+                  <button type="button" onclick="DQApp.clearSketchCanvas()"
+                    class="px-2.5 py-1 rounded-xl bg-[#FFF0EC] hover:bg-[#FFE0D7] text-[11px] font-semibold text-[#B3261E]">
+                    ล้าง
+                  </button>
+                </div>
+              </div>
+              <div class="rounded-2xl border border-[#E2D9CE] overflow-hidden bg-[#FFFDF9]">
+                <canvas id="sketch-canvas" class="w-full h-40 block"></canvas>
+              </div>
+            </div>
+
+            <div id="planner-attached-card-box" class="hidden p-3.5 rounded-2xl bg-[#F8F5FF] border border-[#E4D8FA] space-y-1">
+              <div class="text-[11px] font-bold text-[#6A43A8]">💌 การ์ดข้อความฮีลใจประจำบันทึก</div>
+              <p id="planner-attached-card-text" class="text-xs sm:text-sm text-[#2E2B29] leading-relaxed"></p>
+            </div>
+
+            <div class="no-print p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D9] space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-3 text-xs">
+                <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-[#2E2B29]">
+                  <input type="checkbox" id="opt-include-card-pdf" checked class="rounded text-[#7D5BA6]" />
+                  แนบการ์ดข้อความฮีลใจลงในไฟล์ PDF
+                </label>
+                <label class="inline-flex items-center gap-2 cursor-pointer font-medium text-[#2E2B29]">
+                  <input type="checkbox" id="opt-include-tags-pdf" checked class="rounded text-[#7D5BA6]" />
+                  แสดงแท็กและอารมณ์ใน PDF
+                </label>
+              </div>
+
+              <div class="flex flex-col sm:flex-row gap-2.5">
+                <button type="button" onclick="DQApp.saveDailyEntryAndDrawCard()"
+                  class="flex-1 py-2.5 px-4 rounded-2xl bg-[#7D5BA6] hover:bg-[#6A4A91] text-white text-xs sm:text-sm font-bold transition shadow-xs">
+                  💾 บันทึก &amp; รับการ์ดฮีลใจ
+                </button>
+                <button type="button" onclick="DQApp.exportPlannerToPdf()"
+                  class="py-2.5 px-4 rounded-2xl bg-[#2E2B29] hover:bg-[#443F3C] text-white text-xs sm:text-sm font-bold transition">
+                  📄 ส่งออกเป็น PDF
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="no-print lg:col-span-5 space-y-5">
+          <!-- การ์ดฮีลใจ -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-[#1E6B46] uppercase tracking-wider">PRE-WRITTEN HEAL CARDS</span>
+                <h3 class="text-base font-bold text-[#2E2B29]">การ์ดข้อความฮีลใจจากเพื่อน</h3>
+              </div>
+              <button type="button" onclick="DQApp.drawHealingCardForActiveMood(true)"
+                class="px-3 py-1.5 rounded-xl bg-[#EBF7F0] hover:bg-[#D9EFE2] text-[#1E6B46] text-xs font-bold transition">
+                สุ่มการ์ดใหม่
+              </button>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-gradient-to-br from-[#FAF6FF] to-[#FFF6F0] border border-[#EAE0F8] space-y-2.5">
+              <div class="flex items-center justify-between gap-2">
+                <span id="healing-card-mood-badge" class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-white text-[#6A43A8] border border-[#E3D5FA]"></span>
+                <span class="text-[11px] text-[#7A726A]">การ์ดเตรียมล่วงหน้า</span>
+              </div>
+              <p id="healing-card-greeting" class="text-xs font-bold text-[#4A3B63]"></p>
+              <p id="healing-card-body" class="text-xs sm:text-sm text-[#2E2B29] leading-relaxed"></p>
+              <p id="healing-card-nudge" class="text-xs text-[#6E665F] italic"></p>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-2 pt-1">
+              <button type="button" onclick="DQApp.attachCurrentCardToEntry()"
+                class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#F3ECFF] hover:bg-[#E7D8FF] text-[#5E389B] transition">
+                + แนบการ์ดนี้ลงบันทึก
+              </button>
+              <button type="button" onclick="DQApp.openMatchingWebContentFromCard()"
+                class="text-xs font-bold px-3 py-1.5 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE9E0] border border-[#E2D9CE] text-[#2E2B29] transition">
+                ดูผลงานที่ตรงอารมณ์บนเว็บ →
+              </button>
+            </div>
+          </div>
+
+          <!-- ดูดวงรายวัน -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <div>
+                <span class="text-[11px] font-bold text-[#9C6615] uppercase tracking-wider">GENTLE DAILY HOROSCOPE</span>
+                <h3 class="text-base font-bold text-[#2E2B29]">ดูดวงรายวันสายฮีลใจ</h3>
+              </div>
+              <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-[#FFF7E6] text-[#9C6615] font-semibold">แนะแนว • ไม่กดดัน</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+              <div>
+                <label for="horoscope-birthdate" class="block text-[11px] font-semibold text-[#5C554F] mb-1">วันเกิด</label>
+                <input type="date" id="horoscope-birthdate" onchange="DQApp.renderDailyHoroscope()"
+                  class="w-full rounded-xl border border-[#E2D9CE] bg-[#FAF8F5] px-2.5 py-1.5 text-xs" />
+              </div>
+              <div>
+                <label for="horoscope-birthtime" class="block text-[11px] font-semibold text-[#5C554F] mb-1">เวลาเกิด (เว้นว่างได้)</label>
+                <input type="time" id="horoscope-birthtime" onchange="DQApp.renderDailyHoroscope()"
+                  class="w-full rounded-xl border border-[#E2D9CE] bg-[#FAF8F5] px-2.5 py-1.5 text-xs" />
+              </div>
+            </div>
+
+            <div id="horoscope-result-box" class="p-3.5 rounded-2xl bg-[#FFFDF8] border border-[#F2E6CE] space-y-1.5 text-xs text-[#2E2B29] leading-relaxed"></div>
+          </div>
+
+          <!-- เช็กใจ 7 หมวด -->
+          <div class="bg-white rounded-3xl p-4 sm:p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <div>
+              <span class="text-[11px] font-bold text-[#C97649] uppercase tracking-wider">7-MOOD CHECK-IN</span>
+              <h3 class="text-base font-bold text-[#2E2B29]">เช็กใจตอนนี้ รู้สึกแบบไหนอยู่?</h3>
+              <p class="text-xs text-[#6E665F]">แตะเลือกอารมณ์ที่ตรงกับใจตอนนี้ เพื่อจับคู่การ์ดและผลงานที่เหมาะกับคุณ</p>
+            </div>
+            <div id="checkin-mood-buttons" class="grid grid-cols-1 sm:grid-cols-2 gap-1.5"></div>
+            <div id="checkin-result-box" class="p-3 rounded-2xl bg-[#FAF8F5] border border-[#EAE3D9] text-xs text-[#2E2B29]"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- แพ็กเกจสมาชิก -->
+      <div class="no-print bg-white rounded-3xl p-5 sm:p-6 border border-[#EAE3D9] soft-shadow space-y-4">
+        <div class="flex flex-col sm:flex-row sm:items-end justify-between gap-2 border-b border-[#F2ECE3] pb-3">
+          <div>
+            <span class="text-[11px] font-bold text-[#7D5BA6] uppercase tracking-wider">MEMBERSHIP PLANS • FREE 1-MONTH TRIAL</span>
+            <h3 class="text-lg font-bold text-[#2E2B29]">แพ็กเกจสมาชิก Feel Planner</h3>
+            <p class="text-xs text-[#6E665F]">ทดลองใช้ฟรี 1 เดือนสำหรับแพ็กเกจที่สูงกว่าสายฟรี (ยกเลิกก่อนครบกำหนดได้ตามเงื่อนไขที่แจ้งชัดเจน)</p>
+          </div>
+          <span class="text-xs font-semibold text-[#6E665F]">แพ็กเกจที่เลือกอยู่: <strong id="current-plan-label" class="text-[#6A43A8]">Free</strong></span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+          <div onclick="DQApp.selectPlan('Free')" class="cursor-pointer rounded-3xl p-4 border-2 border-[#EAE3D9] hover:border-[#7D5BA6] bg-[#FAF8F5] transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-[#2E2B29]">Free (สายเริ่มต้น)</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#E2D9CE] text-[#5C554F]">ฟรี</span>
+            </div>
+            <p class="text-xs text-[#6E665F] leading-relaxed">จดบันทึกรายวัน ดูดวงรายวันฉบับย่อ เช็กใจ 7 หมวด และดูการ์ดฮีลใจพื้นฐาน</p>
+          </div>
+
+          <div onclick="DQApp.selectPlan('Plus')" class="cursor-pointer rounded-3xl p-4 border-2 border-[#EAE3D9] hover:border-[#7D5BA6] bg-[#FAF8F5] transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-[#2E2B29]">Plus (ดูแลใจทุกวัน)</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#F3ECFF] text-[#6A43A8]">89 บาท/เดือน</span>
+            </div>
+            <p class="text-xs text-[#6E665F] leading-relaxed">การ์ดฮีลใจครบทุกหมวด ส่งออก PDF เลือกองค์ประกอบได้ และสรุปรายเดือนครบถ้วน</p>
+          </div>
+
+          <div onclick="DQApp.selectPlan('Pro')" class="cursor-pointer rounded-3xl p-4 border-2 border-[#EAE3D9] hover:border-[#7D5BA6] bg-[#FAF8F5] transition space-y-2">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-sm text-[#2E2B29]">Pro (จัดเต็มรายวัน)</span>
+              <span class="text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#FFF0E6] text-[#B55D2B]">149 บาท/เดือน</span>
+            </div>
+            <p class="text-xs text-[#6E665F] leading-relaxed">วาดลายมืออิสระเต็มรูปแบบ คำแนะนำดูดวงเจาะช่วงเวลาเกิด และตัวเลือกครบทุกฟังก์ชัน</p>
+          </div>
+        </div>
+
+        <div onclick="DQApp.selectPlan('Annual')"
+          class="cursor-pointer rounded-3xl p-4 sm:p-5 border-2 border-[#D8C7F2] hover:border-[#7D5BA6] bg-gradient-to-r from-[#F9F4FF] via-[#FFF8F2] to-[#F4FBF7] transition flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
+          <div class="space-y-1">
+            <div class="flex items-center gap-2 flex-wrap">
+              <span class="text-sm sm:text-base font-bold text-[#2E2B29]">รายปี (Annual Pass — คุ้มค่าตลอดปี)</span>
+              <span class="text-[11px] font-bold px-2.5 py-0.5 rounded-full bg-[#E5F4EC] text-[#1E6B46]">ทดลองฟรี 1 เดือน</span>
+            </div>
+            <p class="text-xs text-[#6E665F]">
+              ใช้งานฟีเจอร์ครบครันต่อเนื่องตลอดทั้งปี เหมาะสำหรับคนที่อยากเก็บสมุดแพลนเนอร์และสรุปใจยาว ๆ แบบไม่ต้องต่ออายุรายเดือน
+            </p>
+          </div>
+          <div class="flex items-center gap-3 shrink-0">
+            <span class="text-sm sm:text-base font-extrabold px-4 py-2 rounded-2xl bg-[#7D5BA6] text-white shadow-xs">
+              499 บาท/ปี
+            </span>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- ========================================================= -->
+    <!-- ส่วนที่ 3: ระบบหลังบ้านสำหรับแอดมิน (#admin)               -->
+    <!-- ========================================================= -->
+    <section id="view-admin" class="hidden max-w-6xl mx-auto px-4 pt-6 pb-12 animate-fade-in">
+
+      <!-- 3A. หน้าล็อกอินแอดมิน (รหัสตั้งต้น 1234) -->
+      <div id="admin-login-gate" class="max-w-md mx-auto my-8 bg-white rounded-3xl p-6 sm:p-8 border border-[#EAE3D9] soft-shadow space-y-5">
+        <div class="text-center space-y-2">
+          <div class="w-14 h-14 mx-auto rounded-2xl bg-gradient-to-br from-[#7D5BA6] to-[#C58FB3] flex items-center justify-center text-white text-2xl shadow-xs">
+            🔐
+          </div>
+          <span class="inline-block text-[11px] font-bold uppercase tracking-wider px-3 py-0.5 rounded-full bg-[#F3ECFF] text-[#6A43A8]">
+            ADMIN PORTAL
+          </span>
+          <h2 class="text-xl font-bold text-[#2E2B29]">เข้าสู่ระบบหลังบ้านแอดมิน</h2>
+          <p class="text-xs text-[#6E665F]">
+            เฉพาะผู้ดูแลเว็บไซต์ DAILY QUEEN &amp; Feel Planner เท่านั้น
+          </p>
+        </div>
+
+        <form onsubmit="DQAdmin.handleAdminLogin(event)" class="space-y-4">
+          <div class="space-y-1.5">
+            <label for="admin-passcode-input" class="block text-xs font-semibold text-[#5C554F]">รหัสผ่านแอดมิน</label>
+            <div class="relative">
+              <input type="password" id="admin-passcode-input" required autocomplete="current-password" placeholder="กรอกรหัสผ่านแอดมิน"
+                class="w-full rounded-2xl border border-[#DFD5C8] bg-[#FAF8F5] px-4 py-3 pr-16 text-sm font-semibold tracking-widest focus:outline-none focus:border-[#7D5BA6]" />
+              <button type="button" id="toggle-passcode-btn" onclick="DQAdmin.toggleLoginPasscodeVisibility()"
+                class="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-bold text-[#7D5BA6] hover:text-[#5E389B]">
+                แสดง
+              </button>
+            </div>
+          </div>
+
+          <div id="admin-login-error" class="hidden p-3 rounded-2xl bg-[#FFF0EC] border border-[#F8C8BC] text-xs font-semibold text-[#B3261E] text-center"></div>
+
+          <button type="submit"
+            class="w-full py-3 rounded-2xl bg-[#7D5BA6] hover:bg-[#63438C] text-white text-sm font-bold shadow-xs transition">
+            ปลดล็อกเข้าสู่ระบบหลังบ้าน
+          </button>
+        </form>
+
+        <div class="pt-3 border-t border-[#F2ECE3] flex items-center justify-between text-xs text-[#6E665F]">
+          <span>รหัสตั้งต้นครั้งแรก: <strong class="text-[#2E2B29]">1234</strong></span>
+          <button type="button" onclick="DQApp.switchMainView('home')" class="font-bold text-[#7D5BA6] hover:underline">
+            ← กลับหน้าเว็บไซต์
+          </button>
+        </div>
+      </div>
+
+      <!-- 3B. แดชบอร์ดหลังบ้านหลังยืนยันตัวตนแล้ว -->
+      <div id="admin-dashboard-shell" class="hidden space-y-5">
+
+        <!-- แถบแจ้งเตือนหากยังใช้รหัสตั้งต้น 1234 -->
+        <div id="admin-default-pass-warning" class="hidden p-3.5 rounded-2xl bg-[#FFF8E6] border border-[#F2D99B] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs text-[#8A5A00]">
+          <span>⚠️ คุณยังใช้รหัสผ่านตั้งต้น (<strong>1234</strong>) อยู่ แนะนำให้เปลี่ยนเป็นรหัสผ่านส่วนตัวเพื่อความปลอดภัย</span>
+          <button type="button" onclick="DQAdmin.switchAdminSubTab('security')"
+            class="px-3 py-1.5 rounded-xl bg-[#8A5A00] text-white font-bold shrink-0">
+            เปลี่ยนรหัสผ่านตอนนี้
+          </button>
+        </div>
+
+        <!-- Header แดชบอร์ด -->
+        <div class="bg-white rounded-3xl p-4 sm:p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div>
+              <span class="text-[11px] font-bold text-[#7D5BA6] uppercase tracking-wider">ADMIN BACKEND • LIVE SYNC</span>
+              <h2 class="text-lg sm:text-xl font-bold text-[#2E2B29]">ระบบหลังบ้านแอดมิน DAILY QUEEN</h2>
+              <p class="text-xs text-[#6E665F]">ทุกการแก้ไขจะบันทึกถาวรและอัปเดตบนหน้าเว็บไซต์ทันที</p>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button type="button" onclick="DQApp.switchMainView('home')"
+                class="px-3.5 py-2 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE9E0] border border-[#E2D9CE] text-xs font-bold text-[#2E2B29]">
+                🌐 ดูหน้าเว็บไซต์จริง
+              </button>
+              <button type="button" onclick="DQAdmin.handleAdminLogout()"
+                class="px-3.5 py-2 rounded-xl bg-[#FFF0EC] hover:bg-[#FFE0D7] text-xs font-bold text-[#B3261E]">
+                🔒 ออกจากระบบ
+              </button>
+            </div>
+          </div>
+
+          <!-- แท็บย่อย 8 หมวด -->
+          <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-1.5 bg-[#F1ECE4] p-1.5 rounded-2xl text-xs font-semibold">
+            <button type="button" id="admin-sub-overview" onclick="DQAdmin.switchAdminSubTab('overview')" class="py-2 px-2 rounded-xl bg-white text-[#2E2B29] font-bold shadow-xs">📊 ภาพรวม</button>
+            <button type="button" id="admin-sub-song" onclick="DQAdmin.switchAdminSubTab('song')" class="py-2 px-2 rounded-xl text-[#6E665F]">🎵 เพลง</button>
+            <button type="button" id="admin-sub-ebook" onclick="DQAdmin.switchAdminSubTab('ebook')" class="py-2 px-2 rounded-xl text-[#6E665F]">📖 อีบุ๊ก</button>
+            <button type="button" id="admin-sub-story" onclick="DQAdmin.switchAdminSubTab('story')" class="py-2 px-2 rounded-xl text-[#6E665F]">🎬 หนังสั้น/นิทาน</button>
+            <button type="button" id="admin-sub-prompt" onclick="DQAdmin.switchAdminSubTab('prompt')" class="py-2 px-2 rounded-xl text-[#6E665F]">✨ AI Prompt</button>
+            <button type="button" id="admin-sub-card" onclick="DQAdmin.switchAdminSubTab('card')" class="py-2 px-2 rounded-xl text-[#6E665F]">💌 การ์ดฮีลใจ</button>
+            <button type="button" id="admin-sub-contact" onclick="DQAdmin.switchAdminSubTab('contact')" class="py-2 px-2 rounded-xl text-[#6E665F]">💬 เว็บ &amp; โซเชียล</button>
+            <button type="button" id="admin-sub-security" onclick="DQAdmin.switchAdminSubTab('security')" class="py-2 px-2 rounded-xl text-[#6E665F]">🔐 รหัส &amp; สำรอง</button>
+          </div>
+        </div>
+
+        <!-- 3.0 ภาพรวม (Overview KPIs) -->
+        <div id="admin-panel-overview" class="space-y-5">
+          <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3">
+            <div onclick="DQAdmin.switchAdminSubTab('song')" class="cursor-pointer bg-white rounded-3xl p-4 border border-[#EAE3D9] soft-shadow card-hover">
+              <div class="text-xs text-[#6E665F]">🎵 บทเพลง (เผยแพร่/ทั้งหมด)</div>
+              <div id="stat-songs" class="text-2xl font-bold text-[#7D5BA6] mt-1">0 / 0</div>
+            </div>
+            <div onclick="DQAdmin.switchAdminSubTab('ebook')" class="cursor-pointer bg-white rounded-3xl p-4 border border-[#EAE3D9] soft-shadow card-hover">
+              <div class="text-xs text-[#6E665F]">📖 อีบุ๊ก (เผยแพร่/ทั้งหมด)</div>
+              <div id="stat-ebooks" class="text-2xl font-bold text-[#B55D2B] mt-1">0 / 0</div>
+            </div>
+            <div onclick="DQAdmin.switchAdminSubTab('story')" class="cursor-pointer bg-white rounded-3xl p-4 border border-[#EAE3D9] soft-shadow card-hover">
+              <div class="text-xs text-[#6E665F]">🎬 หนังสั้น/นิทาน</div>
+              <div id="stat-stories" class="text-2xl font-bold text-[#1E6B46] mt-1">0 / 0</div>
+            </div>
+            <div onclick="DQAdmin.switchAdminSubTab('prompt')" class="cursor-pointer bg-white rounded-3xl p-4 border border-[#EAE3D9] soft-shadow card-hover">
+              <div class="text-xs text-[#6E665F]">✨ AI Prompt</div>
+              <div id="stat-prompts" class="text-2xl font-bold text-[#6A43A8] mt-1">0 / 0</div>
+            </div>
+            <div onclick="DQAdmin.switchAdminSubTab('card')" class="cursor-pointer bg-white rounded-3xl p-4 border border-[#EAE3D9] soft-shadow card-hover col-span-2 sm:col-span-1">
+              <div class="text-xs text-[#6E665F]">💌 การ์ดฮีลใจ (เปิดใช้/ทั้งหมด)</div>
+              <div id="stat-cards" class="text-2xl font-bold text-[#2E2B29] mt-1">0 / 0</div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <h3 class="text-sm font-bold text-[#2E2B29]">ทางลัดจัดการข้อมูล</h3>
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs font-bold">
+              <button type="button" onclick="DQAdmin.switchAdminSubTab('song')" class="p-3 rounded-2xl bg-[#F3ECFF] hover:bg-[#E7D8FF] text-[#6A43A8] text-left">+ เพิ่มเพลงใหม่</button>
+              <button type="button" onclick="DQAdmin.switchAdminSubTab('ebook')" class="p-3 rounded-2xl bg-[#FFF0E6] hover:bg-[#FFE2D1] text-[#B55D2B] text-left">+ เพิ่มอีบุ๊กใหม่</button>
+              <button type="button" onclick="DQAdmin.switchAdminSubTab('story')" class="p-3 rounded-2xl bg-[#E5F4EC] hover:bg-[#D2ECE0] text-[#1E6B46] text-left">+ เพิ่มหนังสั้น/นิทาน</button>
+              <button type="button" onclick="DQAdmin.switchAdminSubTab('prompt')" class="p-3 rounded-2xl bg-[#FAF8F5] hover:bg-[#EFE9E0] border border-[#E2D9CE] text-[#2E2B29] text-left">+ เพิ่ม AI Prompt</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- 3.1 จัดการเพลง -->
+        <div id="admin-panel-song" class="hidden space-y-5">
+          <form onsubmit="DQAdmin.handleSaveSong(event)" class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="song-form-title" class="text-base font-bold text-[#2E2B29]">+ เพิ่มเพลงใหม่</h3>
+              <button type="button" onclick="DQAdmin.cancelEditSong()" id="song-cancel-edit-btn" class="hidden text-xs text-[#B55D2B] font-semibold">ยกเลิกการแก้ไข</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="song-title" class="block text-xs font-semibold text-[#5C554F] mb-1">ชื่อเพลง *</label>
+                <input type="text" id="song-title" required placeholder="เช่น แสงแดดอุ่นตอนเช้า"
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="song-artist" class="block text-xs font-semibold text-[#5C554F] mb-1">ศิลปิน / โปรเจกต์</label>
+                <input type="text" id="song-artist" placeholder="เช่น DAILY QUEEN"
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="song-spotify" class="block text-xs font-semibold text-[#5C554F] mb-1">ลิงก์ Spotify</label>
+                <input type="url" id="song-spotify" placeholder="https://open.spotify.com/..."
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="song-ytmusic" class="block text-xs font-semibold text-[#5C554F] mb-1">ลิงก์ YT Music</label>
+                <input type="url" id="song-ytmusic" placeholder="https://music.youtube.com/..."
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="song-youtube" class="block text-xs font-semibold text-[#5C554F] mb-1">ลิงก์ YouTube</label>
+                <input type="url" id="song-youtube" placeholder="https://www.youtube.com/..."
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+            </div>
+            <div>
+              <label class="block text-xs font-semibold text-[#5C554F] mb-1.5">เลือก 7 หมวดอารมณ์ที่เกี่ยวข้อง *</label>
+              <div id="song-mood-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+            </div>
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#2E2B29] cursor-pointer">
+              <input type="checkbox" id="song-published" checked class="rounded text-[#7D5BA6]" />
+              เผยแพร่บนเว็บไซต์ DAILY QUEEN ทันที
+            </label>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#7D5BA6] hover:bg-[#6A4A91] text-white text-xs sm:text-sm font-bold">
+              บันทึกข้อมูลเพลง
+            </button>
+          </form>
+
+          <div class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <h4 class="text-sm font-bold text-[#2E2B29]">รายการเพลงทั้งหมด</h4>
+            <div id="admin-song-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 3.2 จัดการอีบุ๊ก -->
+        <div id="admin-panel-ebook" class="hidden space-y-5">
+          <form onsubmit="DQAdmin.handleSaveEbook(event)" class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="ebook-form-title" class="text-base font-bold text-[#2E2B29]">+ เพิ่มอีบุ๊กใหม่</h3>
+              <button type="button" onclick="DQAdmin.cancelEditEbook()" id="ebook-cancel-edit-btn" class="hidden text-xs text-[#B55D2B] font-semibold">ยกเลิกการแก้ไข</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="ebook-title" class="block text-xs font-semibold text-[#5C554F] mb-1">ชื่ออีบุ๊ก *</label>
+                <input type="text" id="ebook-title" required placeholder="เช่น คู่มือพักใจในวันที่ฝนตก"
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="ebook-access-type" class="block text-xs font-semibold text-[#5C554F] mb-1">รูปแบบการเข้าถึง</label>
+                <select id="ebook-access-type" onchange="DQAdmin.togglePriceInput('ebook')"
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs">
+                  <option value="free">แจกฟรี</option>
+                  <option value="paid">จ่ายเงิน (กำหนดราคาเอง)</option>
+                </select>
+              </div>
+              <div>
+                <label for="ebook-price" class="block text-xs font-semibold text-[#5C554F] mb-1">ราคา (บาท)</label>
+                <input type="number" id="ebook-price" min="0" step="1" placeholder="เช่น 129" disabled
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#F2EFEA] px-3.5 py-2 text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label for="ebook-meb-url" class="block text-xs font-semibold text-[#5C554F] mb-1">ลิงก์หน้าขายบน meb</label>
+              <input type="url" id="ebook-meb-url" placeholder="https://www.mebmarket.com/..."
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="ebook-sample-1" class="block text-xs font-semibold text-[#5C554F] mb-1">ข้อความตัวอย่างหน้าที่ 1 *</label>
+                <textarea id="ebook-sample-1" rows="3" required placeholder="เนื้อหาตัวอย่างหน้า 1..."
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3 py-2 text-xs"></textarea>
+              </div>
+              <div>
+                <label for="ebook-sample-2" class="block text-xs font-semibold text-[#5C554F] mb-1">ข้อความตัวอย่างหน้าที่ 2</label>
+                <textarea id="ebook-sample-2" rows="3" placeholder="เนื้อหาตัวอย่างหน้า 2..."
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3 py-2 text-xs"></textarea>
+              </div>
+              <div>
+                <label for="ebook-sample-3" class="block text-xs font-semibold text-[#5C554F] mb-1">ข้อความตัวอย่างหน้าที่ 3</label>
+                <textarea id="ebook-sample-3" rows="3" placeholder="เนื้อหาตัวอย่างหน้า 3..."
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3 py-2 text-xs"></textarea>
+              </div>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E2D9CE] space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="ebook-img-file" class="text-xs font-semibold text-[#2E2B29]">แนบรูปภาพตัวอย่างหน้าอีบุ๊ก (ปรับขนาดอัตโนมัติ)</label>
+                <button type="button" onclick="DQAdmin.applyQuickSampleImage('ebook')"
+                  class="px-2.5 py-1 rounded-xl bg-[#F3ECFF] hover:bg-[#E7D8FF] text-[#5E389B] text-[11px] font-bold">
+                  ใช้รูปตัวอย่างด่วน
+                </button>
+              </div>
+              <input type="file" id="ebook-img-file" accept="image/*" onchange="DQAdmin.handleImageFileUpload(event, 'ebook')"
+                class="block w-full text-xs text-[#6E665F] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-white file:text-[#2E2B29]" />
+              <div id="ebook-img-preview-wrap" class="hidden">
+                <img id="ebook-img-preview" alt="ตัวอย่างหน้าอีบุ๊ก" class="h-32 w-auto rounded-xl object-cover border border-[#E2D9CE]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#5C554F] mb-1.5">เลือก 7 หมวดอารมณ์ที่เกี่ยวข้อง *</label>
+              <div id="ebook-mood-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#2E2B29] cursor-pointer">
+              <input type="checkbox" id="ebook-published" checked class="rounded text-[#7D5BA6]" />
+              เผยแพร่บนเว็บไซต์ DAILY QUEEN ทันที
+            </label>
+
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#B55D2B] hover:bg-[#9C4E22] text-white text-xs sm:text-sm font-bold">
+              บันทึกข้อมูลอีบุ๊ก
+            </button>
+          </form>
+
+          <div class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <h4 class="text-sm font-bold text-[#2E2B29]">รายการอีบุ๊กทั้งหมด</h4>
+            <div id="admin-ebook-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 3.3 จัดการหนังสั้น / นิทาน / การ์ตูน / อนิเมะ -->
+        <div id="admin-panel-story" class="hidden space-y-5">
+          <form onsubmit="DQAdmin.handleSaveStory(event)" class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="story-form-title" class="text-base font-bold text-[#2E2B29]">+ เพิ่ม หนังสั้น / นิทาน / การ์ตูน / อนิเมะ</h3>
+              <button type="button" onclick="DQAdmin.cancelEditStory()" id="story-cancel-edit-btn" class="hidden text-xs text-[#B55D2B] font-semibold">ยกเลิกการแก้ไข</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="story-title" class="block text-xs font-semibold text-[#5C554F] mb-1">ชื่อเรื่อง *</label>
+                <input type="text" id="story-title" required placeholder="เช่น นิทานดวงดาวที่หลงทาง"
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="story-format" class="block text-xs font-semibold text-[#5C554F] mb-1">รูปแบบผลงาน *</label>
+                <select id="story-format" class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs">
+                  <option value="หนังสั้น">หนังสั้น</option>
+                  <option value="นิทาน">นิทาน</option>
+                  <option value="การ์ตูน">การ์ตูน</option>
+                  <option value="อนิเมะ">อนิเมะ</option>
+                </select>
+              </div>
+              <div>
+                <label for="story-platform" class="block text-xs font-semibold text-[#5C554F] mb-1">แหล่งที่มาหลัก *</label>
+                <select id="story-platform" class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs">
+                  <option value="YouTube">YouTube</option>
+                  <option value="TikTok">TikTok</option>
+                  <option value="Facebook">Facebook</option>
+                  <option value="ลิงก์อื่น">ลิงก์อื่น</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div class="sm:col-span-2">
+                <label for="story-url" class="block text-xs font-semibold text-[#5C554F] mb-1">ลิงก์ผลงาน *</label>
+                <input type="url" id="story-url" required placeholder="https://www.youtube.com/watch?v=..."
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+              <div class="grid grid-cols-2 gap-2">
+                <div>
+                  <label for="story-access-type" class="block text-xs font-semibold text-[#5C554F] mb-1">การเข้าถึง</label>
+                  <select id="story-access-type" onchange="DQAdmin.togglePriceInput('story')"
+                    class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-2.5 py-2 text-xs">
+                    <option value="free">ฟรี</option>
+                    <option value="paid">จ่ายเงิน</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="story-price" class="block text-xs font-semibold text-[#5C554F] mb-1">ราคา (บาท)</label>
+                  <input type="number" id="story-price" min="0" step="1" placeholder="เช่น 59" disabled
+                    class="w-full rounded-2xl border border-[#E2D9CE] bg-[#F2EFEA] px-2.5 py-2 text-xs" />
+                </div>
+              </div>
+            </div>
+
+            <div>
+              <label for="story-synopsis" class="block text-xs font-semibold text-[#5C554F] mb-1">เรื่องย่อ / คำบรรยายสั้น ๆ *</label>
+              <textarea id="story-synopsis" rows="2" required placeholder="เล่าเรื่องย่อหรือความรู้สึกที่อยากส่งต่อ..."
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs"></textarea>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E2D9CE] space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="story-img-file" class="text-xs font-semibold text-[#2E2B29]">แนบรูปภาพปก / ตัวอย่างเรื่อง</label>
+                <button type="button" onclick="DQAdmin.applyQuickSampleImage('story')"
+                  class="px-2.5 py-1 rounded-xl bg-[#E5F4EC] hover:bg-[#D2ECE0] text-[#1E6B46] text-[11px] font-bold">
+                  ใช้รูปตัวอย่างด่วน
+                </button>
+              </div>
+              <input type="file" id="story-img-file" accept="image/*" onchange="DQAdmin.handleImageFileUpload(event, 'story')"
+                class="block w-full text-xs text-[#6E665F] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-white file:text-[#2E2B29]" />
+              <div id="story-img-preview-wrap" class="hidden">
+                <img id="story-img-preview" alt="ตัวอย่างปกผลงาน" class="h-32 w-auto rounded-xl object-cover border border-[#E2D9CE]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#5C554F] mb-1.5">เลือก 7 หมวดอารมณ์ที่เกี่ยวข้อง *</label>
+              <div id="story-mood-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#2E2B29] cursor-pointer">
+              <input type="checkbox" id="story-published" checked class="rounded text-[#7D5BA6]" />
+              เผยแพร่บนเว็บไซต์ DAILY QUEEN ทันที
+            </label>
+
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#1E6B46] hover:bg-[#175437] text-white text-xs sm:text-sm font-bold">
+              บันทึกข้อมูล หนังสั้น / นิทาน / การ์ตูน / อนิเมะ
+            </button>
+          </form>
+
+          <div class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <h4 class="text-sm font-bold text-[#2E2B29]">รายการ หนังสั้น • นิทาน • การ์ตูน • อนิเมะ</h4>
+            <div id="admin-story-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 3.4 จัดการ AI Prompt -->
+        <div id="admin-panel-prompt" class="hidden space-y-5">
+          <form onsubmit="DQAdmin.handleSavePrompt(event)" class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="prompt-form-title" class="text-base font-bold text-[#2E2B29]">+ เพิ่ม AI Prompt ใหม่</h3>
+              <button type="button" onclick="DQAdmin.cancelEditPrompt()" id="prompt-cancel-edit-btn" class="hidden text-xs text-[#B55D2B] font-semibold">ยกเลิกการแก้ไข</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+              <div>
+                <label for="prompt-title" class="block text-xs font-semibold text-[#5C554F] mb-1">ชื่อชุด AI Prompt *</label>
+                <input type="text" id="prompt-title" required placeholder="เช่น Prompt สร้างภาพการ์ตูนอบอุ่น"
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="prompt-access-type" class="block text-xs font-semibold text-[#5C554F] mb-1">รูปแบบการเข้าถึง</label>
+                <select id="prompt-access-type" onchange="DQAdmin.togglePriceInput('prompt')"
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs">
+                  <option value="free">แจกฟรี</option>
+                  <option value="paid">จ่ายเงิน (กำหนดราคาเอง)</option>
+                </select>
+              </div>
+              <div>
+                <label for="prompt-price" class="block text-xs font-semibold text-[#5C554F] mb-1">ราคา (บาท)</label>
+                <input type="number" id="prompt-price" min="0" step="1" placeholder="เช่น 79" disabled
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#F2EFEA] px-3.5 py-2 text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label for="prompt-desc" class="block text-xs font-semibold text-[#5C554F] mb-1">คำอธิบายวิธีใช้ *</label>
+              <input type="text" id="prompt-desc" required placeholder="อธิบายสั้น ๆ ว่าพร้อมท์นี้ใช้ทำอะไรและเหมาะกับใคร"
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+            </div>
+
+            <div>
+              <label for="prompt-text" class="block text-xs font-semibold text-[#5C554F] mb-1">ข้อความ AI Prompt ตัวเต็ม *</label>
+              <textarea id="prompt-text" rows="3" required placeholder="วางคำสั่ง Prompt ที่นี่..."
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs font-mono"></textarea>
+            </div>
+
+            <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E2D9CE] space-y-2.5">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <label for="prompt-img-file" class="text-xs font-semibold text-[#2E2B29]">แนบรูปภาพตัวอย่างผลงานจาก AI Prompt</label>
+                <button type="button" onclick="DQAdmin.applyQuickSampleImage('prompt')"
+                  class="px-2.5 py-1 rounded-xl bg-[#F3ECFF] hover:bg-[#E7D8FF] text-[#5E389B] text-[11px] font-bold">
+                  ใช้รูปตัวอย่างด่วน
+                </button>
+              </div>
+              <input type="file" id="prompt-img-file" accept="image/*" onchange="DQAdmin.handleImageFileUpload(event, 'prompt')"
+                class="block w-full text-xs text-[#6E665F] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-white file:text-[#2E2B29]" />
+              <div id="prompt-img-preview-wrap" class="hidden">
+                <img id="prompt-img-preview" alt="ตัวอย่างผลงาน AI Prompt" class="h-32 w-auto rounded-xl object-cover border border-[#E2D9CE]" />
+              </div>
+            </div>
+
+            <div>
+              <label class="block text-xs font-semibold text-[#5C554F] mb-1.5">เลือก 7 หมวดอารมณ์ที่เกี่ยวข้อง *</label>
+              <div id="prompt-mood-checkboxes" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2"></div>
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#2E2B29] cursor-pointer">
+              <input type="checkbox" id="prompt-published" checked class="rounded text-[#7D5BA6]" />
+              เผยแพร่บนเว็บไซต์ DAILY QUEEN ทันที
+            </label>
+
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#6A43A8] hover:bg-[#57348F] text-white text-xs sm:text-sm font-bold">
+              บันทึกข้อมูล AI Prompt
+            </button>
+          </form>
+
+          <div class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <h4 class="text-sm font-bold text-[#2E2B29]">รายการ AI Prompt ทั้งหมด</h4>
+            <div id="admin-prompt-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 3.5 จัดการการ์ดฮีลใจ -->
+        <div id="admin-panel-card" class="hidden space-y-5">
+          <form onsubmit="DQAdmin.handleSaveHealingCard(event)" class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+            <div class="flex items-center justify-between">
+              <h3 id="card-form-title" class="text-base font-bold text-[#2E2B29]">+ เพิ่มการ์ดข้อความฮีลใจ (เตรียมล่วงหน้า)</h3>
+              <button type="button" onclick="DQAdmin.cancelEditHealingCard()" id="card-cancel-edit-btn" class="hidden text-xs text-[#B55D2B] font-semibold">ยกเลิกการแก้ไข</button>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              <div>
+                <label for="card-mood-select" class="block text-xs font-semibold text-[#5C554F] mb-1">หมวดอารมณ์ (1 ใน 7 หมวด) *</label>
+                <select id="card-mood-select" class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs"></select>
+              </div>
+              <div>
+                <label for="card-greeting-input" class="block text-xs font-semibold text-[#5C554F] mb-1">คำเปิดรับฟังสั้น ๆ *</label>
+                <input type="text" id="card-greeting-input" required placeholder="เช่น อ่านจบแล้วนะ วางเรื่องหนัก ๆ ลงตรงนี้ก่อน"
+                  class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+            </div>
+
+            <div>
+              <label for="card-body-input" class="block text-xs font-semibold text-[#5C554F] mb-1">ข้อความประคองใจ / เติมพลัง *</label>
+              <textarea id="card-body-input" rows="3" required placeholder="เขียนข้อความในโทนเพื่อนรับฟังที่เข้าใจและไม่ตัดสิน..."
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs"></textarea>
+            </div>
+
+            <div>
+              <label for="card-nudge-input" class="block text-xs font-semibold text-[#5C554F] mb-1">คำชวนทำต่อแบบไม่กดดัน</label>
+              <input type="text" id="card-nudge-input" placeholder="เช่น ลองเปิดเพลงที่ชอบฟังเบา ๆ สักเพลงนะ"
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+            </div>
+
+            <label class="inline-flex items-center gap-2 text-xs font-semibold text-[#2E2B29] cursor-pointer">
+              <input type="checkbox" id="card-active" checked class="rounded text-[#7D5BA6]" />
+              เปิดใช้งานการ์ดนี้ในแอป Feel Planner
+            </label>
+
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#7D5BA6] hover:bg-[#6A4A91] text-white text-xs sm:text-sm font-bold">
+              บันทึกการ์ดข้อความฮีลใจ
+            </button>
+          </form>
+
+          <div class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-3">
+            <h4 class="text-sm font-bold text-[#2E2B29]">คลังการ์ดข้อความฮีลใจตาม 7 หมวด</h4>
+            <div id="admin-healing-card-list" class="space-y-2"></div>
+          </div>
+        </div>
+
+        <!-- 3.6 ตั้งค่าเว็บไซต์ & LINE OA -->
+        <div id="admin-panel-contact" class="hidden space-y-5">
+          <form onsubmit="DQAdmin.handleSaveContactSettings(event)" class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-5">
+            <div class="space-y-3 pb-4 border-b border-[#F2ECE3]">
+              <span class="text-[11px] font-bold text-[#7D5BA6] uppercase tracking-wider">SITE BRANDING</span>
+              <h3 class="text-base font-bold text-[#2E2B29]">ตั้งค่าข้อความหน้าแรกและแบรนด์</h3>
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="site-brand-name-input" class="block text-xs font-semibold text-[#5C554F] mb-1">ชื่อแบรนด์หลัก</label>
+                  <input type="text" id="site-brand-name-input" class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+                </div>
+                <div>
+                  <label for="site-footer-input" class="block text-xs font-semibold text-[#5C554F] mb-1">ข้อความท้ายเว็บ (Footer)</label>
+                  <input type="text" id="site-footer-input" class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+                </div>
+              </div>
+              <div>
+                <label for="site-tagline-input" class="block text-xs font-semibold text-[#5C554F] mb-1">พาดหัวหลักหน้าแรก</label>
+                <input type="text" id="site-tagline-input" class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs" />
+              </div>
+              <div>
+                <label for="site-hero-desc-input" class="block text-xs font-semibold text-[#5C554F] mb-1">คำอธิบายใต้พาดหัว</label>
+                <textarea id="site-hero-desc-input" rows="2" class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2 text-xs"></textarea>
+              </div>
+            </div>
+
+            <div class="space-y-3">
+              <span class="text-[11px] font-bold text-[#1E6B46] uppercase tracking-wider">SOCIAL LINKS</span>
+              <h3 class="text-base font-bold text-[#2E2B29]">ตั้งค่าลิงก์โซเชียลมีเดีย</h3>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                <div>
+                  <label for="contact-social-yt" class="block text-xs font-semibold text-[#5C554F] mb-1">YouTube</label>
+                  <input type="url" id="contact-social-yt" placeholder="https://www.youtube.com/..."
+                    class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3 py-2 text-xs" />
+                </div>
+                <div>
+                  <label for="contact-social-tt" class="block text-xs font-semibold text-[#5C554F] mb-1">TikTok</label>
+                  <input type="url" id="contact-social-tt" placeholder="https://www.tiktok.com/..."
+                    class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3 py-2 text-xs" />
+                </div>
+                <div>
+                  <label for="contact-social-fb" class="block text-xs font-semibold text-[#5C554F] mb-1">Facebook</label>
+                  <input type="url" id="contact-social-fb" placeholder="https://www.facebook.com/..."
+                    class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3 py-2 text-xs" />
+                </div>
+                <div>
+                  <label for="contact-social-ig" class="block text-xs font-semibold text-[#5C554F] mb-1">Instagram</label>
+                  <input type="url" id="contact-social-ig" placeholder="https://www.instagram.com/..."
+                    class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3 py-2 text-xs" />
+                </div>
+              </div>
+            </div>
+
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#7D5BA6] hover:bg-[#63438C] text-white text-xs sm:text-sm font-bold">
+              บันทึกการตั้งค่าเว็บไซต์ &amp; โซเชียล
+            </button>
+          </form>
+        </div>
+
+        <!-- 3.7 ตั้งค่ารหัสผ่านแอดมิน & สำรอง/กู้คืนข้อมูล -->
+        <div id="admin-panel-security" class="hidden grid grid-cols-1 lg:grid-cols-2 gap-5">
+          <form onsubmit="DQAdmin.handleChangePasscode(event)" class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+            <div>
+              <span class="text-[11px] font-bold text-[#7D5BA6] uppercase tracking-wider">ADMIN SECURITY</span>
+              <h3 class="text-base font-bold text-[#2E2B29] mt-0.5">เปลี่ยนรหัสผ่านแอดมิน</h3>
+              <p class="text-xs text-[#6E665F]">รหัสตั้งต้นคือ 1234 — ระบบเก็บรหัสผ่านแบบเข้ารหัส SHA-256</p>
+            </div>
+            <div>
+              <label for="sec-current-pass" class="block text-xs font-semibold text-[#5C554F] mb-1">รหัสผ่านปัจจุบัน *</label>
+              <input type="password" id="sec-current-pass" required placeholder="กรอกรหัสผ่านปัจจุบัน"
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2.5 text-xs" />
+            </div>
+            <div>
+              <label for="sec-new-pass" class="block text-xs font-semibold text-[#5C554F] mb-1">รหัสผ่านใหม่ (อย่างน้อย 4 ตัวอักษร) *</label>
+              <input type="password" id="sec-new-pass" required minlength="4" placeholder="ตั้งรหัสผ่านใหม่"
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2.5 text-xs" />
+            </div>
+            <div>
+              <label for="sec-confirm-pass" class="block text-xs font-semibold text-[#5C554F] mb-1">ยืนยันรหัสผ่านใหม่ *</label>
+              <input type="password" id="sec-confirm-pass" required minlength="4" placeholder="พิมพ์รหัสผ่านใหม่อีกครั้ง"
+                class="w-full rounded-2xl border border-[#E2D9CE] bg-[#FAF8F5] px-3.5 py-2.5 text-xs" />
+            </div>
+            <button type="submit" class="w-full py-3 rounded-2xl bg-[#7D5BA6] hover:bg-[#63438C] text-white text-xs sm:text-sm font-bold">
+              🔐 บันทึกรหัสผ่านใหม่
+            </button>
+          </form>
+
+          <div class="bg-white rounded-3xl p-5 border border-[#EAE3D9] soft-shadow space-y-4">
+            <div>
+              <span class="text-[11px] font-bold text-[#1E6B46] uppercase tracking-wider">BACKUP &amp; RESTORE</span>
+              <h3 class="text-base font-bold text-[#2E2B29] mt-0.5">สำรองข้อมูลและกู้คืนข้อมูลเว็บไซต์</h3>
+              <p class="text-xs text-[#6E665F]">ส่งออกข้อมูลทั้งหมดเป็นไฟล์ .json เพื่อเก็บสำรองหรือย้ายไปเปิดบนเครื่องอื่นได้</p>
+            </div>
+
+            <div class="space-y-3">
+              <button type="button" onclick="DQAdmin.handleExportBackup()"
+                class="w-full py-2.5 px-4 rounded-2xl bg-[#1E6B46] hover:bg-[#175437] text-white text-xs font-bold">
+                ⬇️ ดาวน์โหลดไฟล์สำรองข้อมูล (.json)
+              </button>
+
+              <div class="p-3.5 rounded-2xl bg-[#FAF8F5] border border-[#E2D9CE] space-y-2">
+                <label for="admin-import-file" class="block text-xs font-semibold text-[#2E2B29]">⬆️ กู้คืนข้อมูลจากไฟล์สำรอง (.json)</label>
+                <input type="file" id="admin-import-file" accept=".json,application/json" onchange="DQAdmin.handleImportBackup(event)"
+                  class="block w-full text-xs text-[#6E665F] file:mr-3 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-semibold file:bg-white file:text-[#2E2B29]" />
+              </div>
+
+              <div class="pt-3 border-t border-[#F2ECE3]">
+                <button type="button" onclick="DQAdmin.handleResetAllData()"
+                  class="w-full py-2.5 px-4 rounded-2xl bg-[#FFF0EC] hover:bg-[#FFE0D7] text-[#B3261E] text-xs font-bold">
+                  ♻️ รีเซ็ตข้อมูลเว็บไซต์กลับเป็นค่าเริ่มต้น
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================= -->
+  <!-- ส่วนท้ายเว็บไซต์ (Footer)                                  -->
+  <!-- ========================================================= -->
+  <footer class="no-print border-t border-[#EAE3D9] bg-white/70 mt-auto">
+    <div class="max-w-6xl mx-auto px-4 py-5 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-[#6E665F]">
+      <span id="site-footer-text">© DAILY QUEEN &amp; Feel Planner — พื้นที่พักใจและสร้างสรรค์ผลงาน</span>
+      <div class="flex items-center gap-4">
+        <button type="button" onclick="DQApp.switchMainView('home')" class="hover:text-[#2E2B29]">หน้าแรก</button>
+        <button type="button" onclick="DQApp.switchMainView('planner')" class="hover:text-[#2E2B29]">Feel Planner</button>
+        <button type="button" onclick="DQApp.switchMainView('admin')" class="hover:text-[#7D5BA6] font-semibold">🔐 สำหรับแอดมิน</button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ========================================================= -->
+  <!-- เมนูด้านล่างสำหรับมือถือ (Mobile Bottom Navigation)         -->
+  <!-- ========================================================= -->
+  <nav aria-label="เมนูมือถือ" class="no-print md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 backdrop-blur border-t border-[#EAE3D9] mobile-bottom-nav grid grid-cols-3">
+    <button type="button" id="mobile-nav-home" onclick="DQApp.switchMainView('home')"
+      class="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-bold text-[#7D5BA6]">
+      <span class="text-base">🏠</span>
+      <span>DAILY QUEEN</span>
+    </button>
+    <button type="button" id="mobile-nav-planner" onclick="DQApp.switchMainView('planner')"
+      class="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium text-[#7A726A]">
+      <span class="text-base">📓</span>
+      <span>Feel Planner</span>
+    </button>
+    <button type="button" id="mobile-nav-admin" onclick="DQApp.switchMainView('admin')"
+      class="flex flex-col items-center justify-center gap-0.5 py-2 text-[11px] font-medium text-[#7A726A]">
+      <span class="text-base">🔐</span>
+      <span>แอดมิน</span>
+    </button>
+  </nav>
+
+  <!-- ========================================================= -->
+  <!-- โมดอลดูรายละเอียด / ตัวอย่าง & สรุปรายเดือน                 -->
+  <!-- ========================================================= -->
+  <div id="detail-modal" onclick="if (event.target === this) DQApp.closeDetailModal()"
+    class="no-print fixed inset-0 z-50 hidden bg-black/45 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-xl w-full max-h-[88vh] overflow-y-auto p-5 sm:p-6 border border-[#EAE3D9] shadow-xl space-y-4 animate-fade-in">
+      <div class="flex items-start justify-between gap-3 border-b border-[#F2ECE3] pb-3">
+        <div>
+          <span id="modal-kicker" class="text-[11px] font-bold uppercase tracking-wider text-[#7D5BA6]"></span>
+          <h3 id="modal-title" class="text-lg font-bold text-[#2E2B29] mt-0.5"></h3>
+        </div>
+        <button type="button" onclick="DQApp.closeDetailModal()"
+          class="px-3 py-1 rounded-xl bg-[#FAF8F5] hover:bg-[#EFE9E0] text-xs font-bold text-[#5C554F]">
+          ปิด ✕
+        </button>
+      </div>
+      <div id="modal-body" class="space-y-3 text-xs sm:text-sm text-[#2E2B29] leading-relaxed"></div>
+    </div>
+  </div>
+
+  <!-- Scripts (Classic order — works on file://, localhost, and static hosting) -->
+  <script src="js/store.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/admin.js"></script>
+</body>
+</html>
